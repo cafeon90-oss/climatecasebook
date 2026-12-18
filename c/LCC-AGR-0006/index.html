@@ -16,7 +16,7 @@
 <style id="font-face">
 @font-face {
   font-family: "Pretendard Subset";
-  src: url(/assets/font.49a3a35713.woff) format("woff");
+  src: url(/assets/font.890f26a4ad.woff) format("woff");
   font-weight: 45 920;
   font-display: swap;
 }
@@ -261,7 +261,7 @@ table { border-collapse: collapse; width: 100%; }
 .chart .plot { height: 84px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--rule); }
 .chart .plot span { position: relative; width: min(62%, 52px); height: var(--h); min-height: 2px; background: var(--accent); border-radius: 3px 3px 0 0; }
 .chart .plot b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 4px; font-size: 12.5px; font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.chart .x { display: block; margin-top: 6px; text-align: center; font-size: 12px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.chart .x { display: block; margin-top: 6px; text-align: center; font-size: 12px; white-space: nowrap; letter-spacing: -0.02em; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .issues h4 { font-size: 14px; font-weight: 700; margin: 20px 0 6px; }
 .issues ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
 .grade { display: inline-grid; place-items: center; width: 19px; height: 19px; flex: none; font-size: 11px; font-weight: 800; line-height: 1; border: 1px solid currentColor; border-radius: 4px; }
@@ -439,7 +439,9 @@ table { border-collapse: collapse; width: 100%; }
 .fund-stats span { font-size: 13.5px; color: var(--ink-2); }
 .fund-grid { list-style: none; margin: 8px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .fund-card { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 14px; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; }
-.fund-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.fund-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 10px; }
+.fund-amt { flex: 1 1 13em; min-width: 0; overflow-wrap: break-word; }
+.fund-top .pill { white-space: normal; max-width: 100%; }
 .fund-amt { margin: 0; display: grid; gap: 2px; }
 .fund-amt b { font-size: 26px; font-weight: 800; color: var(--accent); line-height: 1.15; }
 .fund-amt b.none { font-size: 17px; color: var(--ink-2); }
@@ -494,7 +496,9 @@ html[data-notrack] .foot::after { content: '이 기기 방문은 통계에서 �
 
 @media (max-width: 720px) {
   .case-link { grid-template-columns: 1fr; gap: 6px; padding-block: 18px; }
-  .case-id { grid-auto-flow: column; justify-content: start; gap: 10px; }
+  .case-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .case-id > span { white-space: nowrap; }
+  .case-id .credit-badge { margin-top: 0; }
   .case-go { justify-self: start; }
 }
 @media (max-width: 640px) {
